@@ -1,6 +1,6 @@
 Building configuration...
 
-Current configuration : 2852 bytes
+Current configuration : 3069 bytes
 !
 version 12.2(37)SE1
 no service timestamps log datetime msec
@@ -11,6 +11,7 @@ hostname MS1
 !
 !
 no profinet
+enable secret 5 $1$mERr$o0/Mm.M1BJE/vC8JeOVHR/
 !
 !
 !
@@ -99,12 +100,16 @@ interface FastEthernet0/24
 interface GigabitEthernet0/1
  no switchport
  ip address 10.0.255.9 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 CiscoT4ospf
  duplex auto
  speed auto
 !
 interface GigabitEthernet0/2
  no switchport
  ip address 10.0.255.13 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 CiscoT4ospf
  duplex auto
  speed auto
 !

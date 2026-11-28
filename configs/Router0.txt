@@ -1,4 +1,40 @@
-Current configuration : 1349 bytes
+Building configuration...
+[OK]
+Router0#show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.0.0.36         1   FULL/DR         00:00:33    10.0.255.13     GigabitEthernet0/0/2
+10.0.0.35         1   FULL/DR         00:00:33    10.0.255.1      GigabitEthernet0/0/0
+10.0.0.34         1   FULL/DR         00:00:33    10.0.255.18     GigabitEthernet0/0/1
+Router0#show ip ospf interface g0/0/0
+
+GigabitEthernet0/0/0 is up, line protocol is up
+  Internet address is 10.0.255.2/30, Area 0
+  Process ID 1, Router ID 10.0.0.33, Network Type BROADCAST, Cost: 1
+  Transmit Delay is 1 sec, State BDR, Priority 1
+  Designated Router (ID) 10.0.0.35, Interface address 10.0.255.1
+  Backup Designated Router (ID) 10.0.0.33, Interface address 10.0.255.2
+  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+    Hello due in 00:00:00
+  Index 3/3, flood queue length 0
+  Next 0x0(0)/0x0(0)
+  Last flood scan length is 1, maximum is 1
+  Last flood scan time is 0 msec, maximum is 0 msec
+  Neighbor Count is 1, Adjacent neighbor count is 1
+    Adjacent with neighbor 10.0.0.35  (Designated Router)
+  Suppress hello for 0 neighbor(s)
+  Message digest authentication enabled
+    Youngest key id is 1
+Router0#
+Router0#terminal length 0
+                 ^
+% Invalid input detected at '^' marker.
+	
+Router0#show run
+Building configuration...
+
+Current configuration : 1604 bytes
 !
 version 15.4
 no service timestamps log datetime msec
@@ -49,18 +85,24 @@ interface Loopback0
 interface GigabitEthernet0/0/0
  description To MS0 G0/1
  ip address 10.0.255.2 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 CiscoT4ospf
  duplex auto
  speed auto
 !
 interface GigabitEthernet0/0/1
  description To Router1 G0/0/1
  ip address 10.0.255.17 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 CiscoT4ospf
  duplex auto
  speed auto
 !
 interface GigabitEthernet0/0/2
  description To MS1 G0/2
  ip address 10.0.255.14 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 CiscoT4ospf
  duplex auto
  speed auto
 !

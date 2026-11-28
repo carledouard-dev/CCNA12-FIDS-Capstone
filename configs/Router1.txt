@@ -1,4 +1,6 @@
-Current configuration : 1348 bytes
+Building configuration...
+
+Current configuration : 1603 bytes
 !
 version 15.4
 no service timestamps log datetime msec
@@ -49,18 +51,24 @@ interface Loopback0
 interface GigabitEthernet0/0/0
  description To MS1 G0/1
  ip address 10.0.255.10 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 CiscoT4ospf
  duplex auto
  speed auto
 !
 interface GigabitEthernet0/0/1
  description To Router0 G0/0/1
  ip address 10.0.255.18 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 CiscoT4ospf
  duplex auto
  speed auto
 !
 interface GigabitEthernet0/0/2
  description To MS0 G0/2
  ip address 10.0.255.6 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 CiscoT4ospf
  duplex auto
  speed auto
 !
