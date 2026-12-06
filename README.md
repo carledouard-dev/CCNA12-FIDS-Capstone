@@ -47,3 +47,11 @@ VLAN IDs, subnets and router IDs live in the addressing plan inside `design/`. T
 ## Tracking
 
 Sprints and tasks: Jira, ccna12-fids.atlassian.net. Weekly status: PULSE. Schedule: `docs/`.
+
+## Demo video
+
+`demo/Cisco_Team_4_Demo_Recording.mp4` is a 6-minute narrated demo of all 16 acceptance tests running in Packet Tracer, with a title card before each test. It was shown at the NJIT Capstone Showcase on December 5, 2026.
+
+| Folder | What lives there | Owner |
+|---|---|---|
+| `demo/` | Narrated demo video of all 16 acceptance tests | Michael |
